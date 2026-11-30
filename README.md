@@ -118,11 +118,11 @@ contributors, and your feedback is important. Please join us in Slack
 (tagged `absinthe`).
 
 Please remember that all interactions in our official spaces follow
-our [Code of Conduct](./CODE_OF_CONDUCT.md).
+our [Code of Conduct](https://github.com/absinthe-graphql/.github/blob/main/CODE_OF_CONDUCT.md).
 
 ## Contributing
 
-Please follow [contribution guide](./CONTRIBUTING.md).
+Please follow [contribution guide](https://github.com/absinthe-graphql/.github/blob/main/CONTRIBUTING.md).
 
 ## Copyright and License
 
