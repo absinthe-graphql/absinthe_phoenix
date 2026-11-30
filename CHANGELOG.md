@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.1.0](https://github.com/absinthe-graphql/absinthe_phoenix/compare/v2.0.6...v2.1.0) (2026-11-30)
+
+
+### Features
+
+* require Elixir 1.17 or later (drops support for Elixir 1.15 and 1.16) ([29284b3](https://github.com/absinthe-graphql/absinthe_phoenix/commit/29284b3ed99e9375d77d1bb110fe8ffb08c54bbb))
+
+
+### Miscellaneous Chores
+
+* release 2.1.0 ([b93aabd](https://github.com/absinthe-graphql/absinthe_phoenix/commit/b93aabdcfba4bad6e5f1a0ac1a32b32244eef26d))
+
 ## [2.0.6](https://github.com/absinthe-graphql/absinthe_phoenix/compare/v2.0.5...v2.0.6) (2026-10-26)
 
 ### Bug Fixes
