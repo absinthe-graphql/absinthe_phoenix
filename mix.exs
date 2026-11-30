@@ -8,7 +8,7 @@ defmodule Absinthe.Phoenix.Mixfile do
     [
       app: :absinthe_phoenix,
       version: @version,
-      elixir: "~> 1.15",
+      elixir: "~> 1.17",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
       package: package(),
@@ -26,8 +26,6 @@ defmodule Absinthe.Phoenix.Mixfile do
         "mix.exs",
         "README.md",
         "CHANGELOG.md",
-        "CONTRIBUTING.md",
-        "CODE_OF_CONDUCT.md",
         "LICENSE.md"
       ],
       maintainers: ["Ben Wilson", "Bruce Williams"],
@@ -66,8 +64,6 @@ defmodule Absinthe.Phoenix.Mixfile do
     [
       extras: [
         "CHANGELOG.md",
-        "CONTRIBUTING.md",
-        "CODE_OF_CONDUCT.md",
         "LICENSE.md": [title: "License"],
         "README.md": [title: "Overview"]
       ],
