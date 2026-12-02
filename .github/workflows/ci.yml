@@ -28,4 +28,5 @@ jobs:
       run-dialyzer: false
       checks-elixir-version: "1.19"
       checks-otp-version: "28"
+      run-sobelow: true
     secrets: inherit

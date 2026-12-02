@@ -97,6 +97,7 @@ defmodule Absinthe.Phoenix.Controller.Action do
 
       {:error, msg, _phases} ->
         conn
+        |> put_resp_content_type("text/plain")
         |> send_resp(500, msg)
     end
   end
