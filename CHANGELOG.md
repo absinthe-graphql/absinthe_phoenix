@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.1](https://github.com/absinthe-graphql/absinthe_phoenix/compare/v2.1.0...v2.1.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* send controller action pipeline errors as text/plain and run Sobelow in CI ([#119](https://github.com/absinthe-graphql/absinthe_phoenix/issues/119)) ([17cc0c3](https://github.com/absinthe-graphql/absinthe_phoenix/commit/17cc0c32117060e9b47ed7e007fb48fad6a104e5))
+
 ## [2.1.0](https://github.com/absinthe-graphql/absinthe_phoenix/compare/v2.0.6...v2.1.0) (2026-11-30)
 
 
