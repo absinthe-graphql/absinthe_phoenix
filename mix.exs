@@ -31,7 +31,6 @@ defmodule Absinthe.Phoenix.Mixfile do
       maintainers: ["Ben Wilson", "Bruce Williams"],
       licenses: ["MIT"],
       links: %{
-        Website: "https://absinthe-graphql.org",
         Changelog: "https://hexdocs.pm/absinthe_phoenix/changelog.html",
         GitHub: @source_url
       }

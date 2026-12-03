@@ -1,35 +1,31 @@
 # Absinthe.Phoenix
 
-[![Build Status](https://github.com/absinthe-graphql/absinthe_phoenix/workflows/CI/badge.svg)](https://github.com/absinthe-graphql/absinthe_phoenix/actions?query=workflow%3ACI)
+[![Build Status](https://github.com/absinthe-graphql/absinthe_phoenix/actions/workflows/ci.yml/badge.svg)](https://github.com/absinthe-graphql/absinthe_phoenix/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/hexpm/v/absinthe_phoenix.svg)](https://hex.pm/packages/absinthe_phoenix)
 [![Hex Docs](https://img.shields.io/badge/hex-docs-lightgreen.svg)](https://hexdocs.pm/absinthe_phoenix/)
 [![Download](https://img.shields.io/hexpm/dt/absinthe_phoenix.svg)](https://hex.pm/packages/absinthe_phoenix)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Last Updated](https://img.shields.io/github/last-commit/absinthe-graphql/absinthe_phoenix.svg)](https://github.com/absinthe-graphql/absinthe_phoenix/commits/master)
+[![Last Updated](https://img.shields.io/github/last-commit/absinthe-graphql/absinthe_phoenix.svg)](https://github.com/absinthe-graphql/absinthe_phoenix/commits/main)
 
 This package integrates Absinthe subscriptions with Phoenix, so that you can use subscriptions via websockets.
 
 For getting started guides on subscriptions see: https://hexdocs.pm/absinthe/subscriptions.html
 
-For getting started guides on server side rendering see: https://hexdocs.pm/absinthe/subscriptions.html
+For server side rendering with GraphQL documents in Phoenix controllers see: https://hexdocs.pm/absinthe_phoenix/Absinthe.Phoenix.Controller.html
 
 ## Installation
 
 Install from [Hex.pm](https://hex.pm/packages/absinthe_phoenix):
 
-For Phoenix 1.4, see the v1.5 branch: https://github.com/absinthe-graphql/absinthe_phoenix/tree/v1.5
-
-### Phoenix 1.5
-
 ```elixir
 def deps do
   [
-    {:absinthe_phoenix, "~> 2.0.0"}
+    {:absinthe_phoenix, "~> 2.1"}
   ]
 end
 ```
 
-Note: Absinthe.Phoenix requires Elixir 1.11 or higher.
+Note: Absinthe.Phoenix requires Elixir 1.17 or higher and Phoenix 1.5 or higher.
 
 ## Upgrading
 
@@ -42,8 +38,8 @@ You may want to look for the specific upgrade guide in the [Absinthe documentati
 See "Usage," below, for basic usage information and links to specific resources.
 
 - [Absinthe.Phoenix hexdocs](https://hexdocs.pm/absinthe_phoenix).
-- For the tutorial, guides, and general information about Absinthe-related
-  projects, see [http://absinthe-graphql.org](http://absinthe-graphql.org).
+- For the Absinthe tutorial, see [Getting Started](https://hexdocs.pm/absinthe/start.html).
+- For guides, see the [Absinthe Overview](https://hexdocs.pm/absinthe/overview.html).
 
 ## Related Projects
 
@@ -97,7 +93,7 @@ Where `MyAppWeb.Schema` is the name of your Absinthe schema module.
 
 That is all that's required for setup on the server.
 
-For client side guidance see the guides.
+For client side guidance see the [client guides](https://hexdocs.pm/absinthe/javascript.html).
 
 ## GraphiQL Usage
 
@@ -113,9 +109,10 @@ forward "/graphiql", Absinthe.Plug.GraphiQL,
 ## Community
 
 The project is under constant improvement by a growing list of
-contributors, and your feedback is important. Please join us in Slack
-(`#absinthe-graphql` under the Elixir Slack account) or the Elixir Forum
-(tagged `absinthe`).
+contributors, and your feedback is important. Please join us in the
+`#absinthe-graphql` channel on the [Elixir Slack](https://elixir-slack.community)
+or the [Elixir Discord](https://discord.gg/elixir), or on the
+[Elixir Forum](https://elixirforum.com/tag/absinthe) (tagged `absinthe`).
 
 Please remember that all interactions in our official spaces follow
 our [Code of Conduct](https://github.com/absinthe-graphql/.github/blob/main/CODE_OF_CONDUCT.md).
