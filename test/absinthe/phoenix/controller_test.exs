@@ -114,6 +114,52 @@ defmodule Absinthe.Phoenix.ControllerTest do
     end
   end
 
+  describe "integer casting" do
+    test "accepts the largest valid integers" do
+      assert %{"integer" => 9_007_199_254_740_991} ==
+               result(Controller, :integer, %{"echo" => "9007199254740991"})
+
+      assert %{"input_object_with_integers" => %{"foo" => -9_007_199_254_740_991}} ==
+               result(Controller, :input_object_with_integers, %{
+                 "echo" => %{"foo" => "-9007199254740991"}
+               })
+    end
+
+    test "passes over-long digit strings through unchanged" do
+      integer_type = Absinthe.Schema.lookup_type(Schema, :integer)
+      long = String.duplicate("9", 100_000)
+
+      list_type = %Absinthe.Type.List{of_type: integer_type}
+
+      assert long == Controller.cast_param(long, integer_type, Schema)
+      assert [long, 42] == Controller.cast_param([long, "42"], list_type, Schema)
+    end
+  end
+
+  describe "float casting" do
+    test "accepts the largest and smallest floats, also written out in full" do
+      float_type = Absinthe.Schema.lookup_type(Schema, :float)
+      max = 1.7976931348623157e308
+
+      assert max == Controller.cast_param("1.7976931348623157e308", float_type, Schema)
+
+      # 311 bytes: all 309 integer digits plus ".0"
+      written_out_max = Integer.to_string(trunc(max)) <> ".0"
+      assert max == Controller.cast_param(written_out_max, float_type, Schema)
+
+      # 327 bytes: the smallest subnormal float written out in full
+      written_out_min = "-0." <> String.duplicate("0", 323) <> "5"
+      assert -5.0e-324 == Controller.cast_param(written_out_min, float_type, Schema)
+    end
+
+    test "passes over-long strings through unchanged" do
+      float_type = Absinthe.Schema.lookup_type(Schema, :float)
+      long = "0." <> String.duplicate("9", 100_000)
+
+      assert long == Controller.cast_param(long, float_type, Schema)
+    end
+  end
+
   describe "using an alternate schema" do
     test "can be defined using a @graphql tuple" do
       assert %{"string" => "eno"} == result(Controller, :reverse_string, %{"echo" => "one"})

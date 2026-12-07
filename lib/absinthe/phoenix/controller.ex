@@ -219,13 +219,39 @@ defmodule Absinthe.Phoenix.Controller do
         end
       end
 
+      # Only parse strings that could plausibly hold a valid `Int`. The longest
+      # valid literal is 17 bytes ("-9007199254740991"); anything much longer is
+      # passed through unchanged, so Absinthe rejects it as a string. Parsing it
+      # would create an arbitrarily large integer that is expensive to convert
+      # back to text when Absinthe formats the validation error.
       def cast_param(
             value,
             %Absinthe.Type.Scalar{identifier: :integer},
             _schema
           )
-          when is_binary(value) do
+          when is_binary(value) and byte_size(value) <= 32 do
         case Integer.parse(value) do
+          {result, _} ->
+            result
+
+          :error ->
+            # Pass through value for error reporting by validations
+            value
+        end
+      end
+
+      def cast_param(value, %Absinthe.Type.Scalar{identifier: :integer}, _schema)
+          when is_binary(value) do
+        # Pass through value for error reporting by validations
+        value
+      end
+
+      # Floats can't grow like integers, but bound the input as well. Every finite
+      # float fits in 400 bytes even when written out without an exponent (the
+      # largest is 311 bytes, the smallest subnormal 327 bytes with sign).
+      def cast_param(value, %Absinthe.Type.Scalar{identifier: :float}, _schema)
+          when is_binary(value) and byte_size(value) <= 400 do
+        case Float.parse(value) do
           {result, _} ->
             result
 
@@ -237,14 +263,8 @@ defmodule Absinthe.Phoenix.Controller do
 
       def cast_param(value, %Absinthe.Type.Scalar{identifier: :float}, _schema)
           when is_binary(value) do
-        case Float.parse(value) do
-          {result, _} ->
-            result
-
-          :error ->
-            # Pass through value for error reporting by validations
-            value
-        end
+        # Pass through value for error reporting by validations
+        value
       end
 
       def cast_param(value, target_type, schema) do
