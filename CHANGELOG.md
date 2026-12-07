@@ -5,6 +5,7 @@
 
 ### Bug Fixes
 
+* do not parse over-long strings in the default Int cast_param/3 ([GHSA-9w87-6r8j-8xhq](https://github.com/absinthe-graphql/absinthe_phoenix/security/advisories/GHSA-9w87-6r8j-8xhq)) ([6d52b64](https://github.com/absinthe-graphql/absinthe_phoenix/commit/6d52b642b9fb54112139c23b93cbd124969b342c))
 * send controller action pipeline errors as text/plain and run Sobelow in CI ([#119](https://github.com/absinthe-graphql/absinthe_phoenix/issues/119)) ([17cc0c3](https://github.com/absinthe-graphql/absinthe_phoenix/commit/17cc0c32117060e9b47ed7e007fb48fad6a104e5))
 
 ## [2.1.0](https://github.com/absinthe-graphql/absinthe_phoenix/compare/v2.0.6...v2.1.0) (2026-11-30)
